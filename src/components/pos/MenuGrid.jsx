@@ -6,7 +6,34 @@ import { tileColor, groupColor } from "@/lib/categoryColors";
 
 const CUSTOM_MENU_KEY = "thaiplace_custom_menu";
 
+// One-time update for menus the manager already saved: Mixed Vegetables (#43) now asks for a protein
+// like the other stir fries. Runs once, so a manager can still change it later.
+function upgradeSavedMenu() {
+  const FLAG = "thaiplace_upgrade_mixedveg";
+  try {
+    if (localStorage.getItem(FLAG)) return;
+    const saved = localStorage.getItem(CUSTOM_MENU_KEY);
+    if (saved) {
+      const list = JSON.parse(saved);
+      if (Array.isArray(list)) {
+        let changed = false;
+        const next = list.map((i) => {
+          if (String(i.num) === "43" && /mixed veg/i.test(i.name || "") && !i.hasProtein) {
+            changed = true;
+            const { price, ...rest } = i; // the price now comes from the protein picked
+            return { ...rest, hasProtein: true };
+          }
+          return i;
+        });
+        if (changed) localStorage.setItem(CUSTOM_MENU_KEY, JSON.stringify(next));
+      }
+    }
+    localStorage.setItem(FLAG, "1");
+  } catch { /* leave the menu as it is */ }
+}
+
 function loadMenuItems() {
+  upgradeSavedMenu();
   try {
     const saved = localStorage.getItem(CUSTOM_MENU_KEY);
     // Curries now live in the combined Noodles, Curries & Pho category

@@ -123,7 +123,7 @@ export const MENU_ITEMS = [
   { id: "42", num: "42", name: "Pad Se Ew", category: "noodles", hasProtein: true, hasSpice: false },
 
   // === STIR FRIES ===
-  { id: "43", num: "43", name: "Mixed Vegetables", price: 17.50, category: "stir_fries", hasProtein: false },
+  { id: "43", num: "43", name: "Mixed Vegetables", category: "stir_fries", hasProtein: true, hasSpice: false },
   { id: "44", num: "44", name: "Rama Sunset", price: 18.50, category: "stir_fries", hasProtein: false },
   { id: "45", num: "45", name: "8 combo", price: 21.50, category: "stir_fries", hasProtein: false },
   { id: "46", num: "46", name: "Basil", category: "stir_fries", hasProtein: true, hasSpice: false },
