@@ -96,6 +96,8 @@ export default function ItemCustomizer({ item, onClose }) {
     item.customPrice && { id: "price", label: "Price", hint: manualPrice > 0 ? `$${manualPrice.toFixed(2)}` : "", need: needsPrice },
     item.hasProtein && { id: "protein", label: "Protein & Extras", hint: [protein?.label, otherExtraCount ? `+${otherExtraCount} extra${otherExtraCount > 1 ? "s" : ""}` : ""].filter(Boolean).join(" · "), need: needsProteinPick },
     item.options && { id: "option", label: needsProtein(item) ? "Protein" : "Option", hint: selectedOption?.label || "", need: needsOptionPick },
+    // Soups and other dishes whose options are proteins (Tom Yum, Tom Kha...) can add extra protein too
+    !item.hasProtein && item.options && needsProtein(item) && { id: "extras", label: "Extra Protein", hint: extras.length ? `+${extras.length} extra${extras.length > 1 ? "s" : ""}` : "" },
     item.hasProtein && { id: "veg", label: "Vegetables", hint: vegCount ? `${vegCount} (+$${(vegCount * VEG_PRICE).toFixed(2)})` : "" },
     item.hasSpice && { id: "spice", label: "Spice", hint: spice || "" },
   ].filter(Boolean);
@@ -163,6 +165,21 @@ export default function ItemCustomizer({ item, onClose }) {
                 ))}
               </div>
               <h3 className="text-sm font-semibold pt-1">Extras</h3>
+              <div className="grid grid-cols-5 gap-1.5">
+                {extraOptions.map((e) => (
+                  <button key={e.label} onClick={() => toggleExtra(e)}
+                    className={`px-2 py-2.5 rounded-xl text-sm font-semibold transition-all ${extras.find((x) => x.label === e.label) ? "bg-accent text-accent-foreground" : "bg-secondary hover:bg-secondary/80"}`}>
+                    {e.label}
+                    <span className="block text-[11px] opacity-70">+${e.price.toFixed(2)}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {active === "extras" && (
+            <div>
+              <h3 className="text-sm font-semibold mb-2">Extra protein</h3>
               <div className="grid grid-cols-5 gap-1.5">
                 {extraOptions.map((e) => (
                   <button key={e.label} onClick={() => toggleExtra(e)}
