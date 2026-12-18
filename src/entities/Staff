@@ -1,0 +1,31 @@
+{
+  "name": "Staff",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Staff member's name"
+    },
+    "role": {
+      "type": "string",
+      "enum": [
+        "server",
+        "manager"
+      ],
+      "default": "server"
+    },
+    "pin": {
+      "type": "string",
+      "description": "4-digit PIN for quick login"
+    },
+    "active": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "required": [
+    "name",
+    "role",
+    "pin"
+  ]
+}

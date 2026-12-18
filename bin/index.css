@@ -1,0 +1,99 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+/* stylelint-disable at-rule-no-unknown */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+/* stylelint-enable at-rule-no-unknown */
+
+@layer base {
+  :root {
+    --background: 20 10% 6%;
+    --foreground: 30 20% 95%;
+    --card: 20 10% 10%;
+    --card-foreground: 30 20% 95%;
+    --popover: 20 10% 12%;
+    --popover-foreground: 30 20% 95%;
+    --primary: 348 60% 38%;
+    --primary-foreground: 30 20% 98%;
+    --secondary: 20 10% 16%;
+    --secondary-foreground: 30 20% 90%;
+    --muted: 20 8% 14%;
+    --muted-foreground: 30 10% 55%;
+    --accent: 38 70% 50%;
+    --accent-foreground: 20 10% 6%;
+    --destructive: 0 72% 50%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 20 10% 18%;
+    --input: 20 10% 18%;
+    --ring: 348 60% 38%;
+    --chart-1: 348 60% 38%;
+    --chart-2: 38 70% 50%;
+    --chart-3: 160 50% 40%;
+    --chart-4: 200 60% 50%;
+    --chart-5: 280 50% 50%;
+    --radius: 0.625rem;
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Inter', sans-serif;
+    --font-display: 'Playfair Display', serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --sidebar-background: 20 10% 8%;
+    --sidebar-foreground: 30 20% 90%;
+    --sidebar-primary: 348 60% 38%;
+    --sidebar-primary-foreground: 30 20% 98%;
+    --sidebar-accent: 20 10% 14%;
+    --sidebar-accent-foreground: 30 20% 90%;
+    --sidebar-border: 20 10% 16%;
+    --sidebar-ring: 348 60% 38%;
+  }
+
+  .dark {
+    --background: 20 10% 6%;
+    --foreground: 30 20% 95%;
+    --card: 20 10% 10%;
+    --card-foreground: 30 20% 95%;
+    --popover: 20 10% 12%;
+    --popover-foreground: 30 20% 95%;
+    --primary: 348 60% 38%;
+    --primary-foreground: 30 20% 98%;
+    --secondary: 20 10% 16%;
+    --secondary-foreground: 30 20% 90%;
+    --muted: 20 8% 14%;
+    --muted-foreground: 30 10% 55%;
+    --accent: 38 70% 50%;
+    --accent-foreground: 20 10% 6%;
+    --destructive: 0 72% 50%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 20 10% 18%;
+    --input: 20 10% 18%;
+    --ring: 348 60% 38%;
+    --chart-1: 348 60% 38%;
+    --chart-2: 38 70% 50%;
+    --chart-3: 160 50% 40%;
+    --chart-4: 200 60% 50%;
+    --chart-5: 280 50% 50%;
+    --sidebar-background: 20 10% 8%;
+    --sidebar-foreground: 30 20% 90%;
+    --sidebar-primary: 348 60% 38%;
+    --sidebar-primary-foreground: 30 20% 98%;
+    --sidebar-accent: 20 10% 14%;
+    --sidebar-accent-foreground: 30 20% 90%;
+    --sidebar-border: 20 10% 16%;
+    --sidebar-ring: 348 60% 38%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-body;
+  }
+}
+
+@media print {
+  body * { visibility: hidden; }
+  #print-receipt, #print-receipt * { visibility: visible; }
+  #print-receipt { position: absolute; top: 0; left: 0; width: 80mm; }
+}

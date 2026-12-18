@@ -1,0 +1,11 @@
+node_modules/
+dist/
+release/
+win-unpacked/
+.env
+.env.*
+*.log
+npm-debug.log*
+Thumbs.db
+desktop.ini
+.DS_Store

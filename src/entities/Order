@@ -1,0 +1,94 @@
+{
+  "name": "Order",
+  "type": "object",
+  "properties": {
+    "order_number": {
+      "type": "number",
+      "description": "Sequential order number, resets daily"
+    },
+    "server_name": {
+      "type": "string",
+      "description": "Name of the server who placed the order"
+    },
+    "order_type": {
+      "type": "string",
+      "enum": [
+        "dine_in",
+        "takeout"
+      ],
+      "default": "dine_in"
+    },
+    "table_number": {
+      "type": "string",
+      "description": "Table number for dine-in orders"
+    },
+    "items": {
+      "type": "array",
+      "description": "List of items in the order",
+      "items": {
+        "type": "object",
+        "properties": {
+          "menu_number": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "protein": {
+            "type": "string"
+          },
+          "spice_level": {
+            "type": "string"
+          },
+          "extras": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "special_notes": {
+            "type": "string"
+          },
+          "quantity": {
+            "type": "number"
+          },
+          "unit_price": {
+            "type": "number"
+          },
+          "total_price": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "subtotal": {
+      "type": "number"
+    },
+    "tax": {
+      "type": "number"
+    },
+    "total": {
+      "type": "number"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "completed",
+        "cancelled"
+      ],
+      "default": "active"
+    },
+    "order_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Date of the order for daily reset filtering"
+    }
+  },
+  "required": [
+    "order_number",
+    "server_name",
+    "order_type",
+    "items"
+  ]
+}

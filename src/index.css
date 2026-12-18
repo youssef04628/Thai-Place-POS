@@ -1,0 +1,77 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+/* stylelint-disable at-rule-no-unknown */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+/* stylelint-enable at-rule-no-unknown */
+
+@layer base {
+  :root,
+  .dark {
+  color-scheme: light;
+  --background: 228 36% 97%;          /* page: very light gray-blue */
+  --foreground: 226 33% 16%;          /* main text: dark navy */
+  --card: 0 0% 100%;                  /* cards and panels: white */
+  --card-foreground: 226 33% 16%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 226 33% 16%;
+  --primary: 8 79% 54%;               /* chili red: main buttons */
+  --primary-foreground: 0 0% 100%;
+  --secondary: 226 36% 94%;           /* light gray buttons and chips */
+  --secondary-foreground: 226 33% 16%;
+  --muted: 226 36% 94%;
+  --muted-foreground: 222 14% 38%;
+  --accent: 154 69% 28%;              /* basil green: prices and highlights */
+  --accent-foreground: 0 0% 100%;
+  --destructive: 0 72% 46%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 226 33% 90%;
+  --input: 226 33% 88%;
+  --ring: 8 79% 54%;
+  --radius: 0.75rem;
+  --font-heading: 'Inter', sans-serif;   /* clean sans headings instead of the serif */
+  --chart-1: 8 79% 54%;
+  --chart-2: 38 92% 50%;
+  --chart-3: 154 69% 36%;
+  --chart-4: 200 80% 45%;
+  --chart-5: 262 55% 55%;
+  --sidebar-background: 0 0% 100%;
+  --sidebar-foreground: 226 33% 16%;
+  --sidebar-primary: 8 79% 54%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 226 36% 94%;
+  --sidebar-accent-foreground: 226 33% 16%;
+  --sidebar-border: 226 33% 90%;
+  --sidebar-ring: 8 79% 54%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-body;
+  }
+}
+
+html, body, #root { background: hsl(var(--background)); color: hsl(var(--foreground)); }
+h1, h2, h3 { font-weight: 800; letter-spacing: -0.01em; }
+.bg-card { box-shadow: 0 1px 3px rgba(27, 34, 54, 0.06); }
+
+@media print {
+  body * { visibility: hidden; }
+  #print-receipt, #print-receipt * { visibility: visible; }
+  #print-receipt { position: absolute; top: 0; left: 0; width: 80mm; }
+}
+
+/* Snappier taps: no tap delay and no button animations */
+button, a, [role="button"], input, select, textarea { touch-action: manipulation; }
+button { transition: none !important; }
+[data-state="open"], [data-state="closed"] { animation-duration: 0s !important; }
+
+/* The (empty) pop-up message area in the bottom-right corner was invisibly covering the bottom of the
+   Misc and Done buttons and catching the taps. It now lets taps through; the messages themselves still work. */
+.fixed.top-0.z-\[100\] { pointer-events: none; }
+.fixed.top-0.z-\[100\] > * { pointer-events: auto; }
