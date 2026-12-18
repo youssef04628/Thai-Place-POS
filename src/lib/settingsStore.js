@@ -7,6 +7,13 @@ const origSet = Storage.prototype.setItem;
 const origRemove = Storage.prototype.removeItem;
 
 let keys = [];
+const GIFT_KEYS = ["thaiplace_gift_cards", "thaiplace_gift_cards_safe"];
+const LIST_KEYS = [...GIFT_KEYS, "thaiplace_regulars"];
+// a saved list, or null if it is missing or damaged
+function readList(raw) {
+  if (typeof raw !== "string") return null;
+  try { const v = JSON.parse(raw); return Array.isArray(v) ? v : null; } catch { return null; }
+}
 let pending = { set: {}, remove: [] };
 let timer = null;
 
@@ -31,7 +38,7 @@ function schedule() {
 function install() {
   Storage.prototype.setItem = function (k, v) {
     origSet.call(this, k, v);
-    if (this === localStorage && keys.includes(k)) {
+    if (this === localStorage && keys.includes(k) && !(LIST_KEYS.includes(k) && !readList(String(v)))) {
       pending.set[k] = String(v);
       pending.remove = pending.remove.filter((x) => x !== k);
       schedule();
@@ -64,11 +71,26 @@ export async function restoreSettings() {
     for (const k of keys) {
       if (localStorage.getItem(k) === null && typeof values[k] === "string") origSet.call(localStorage, k, values[k]);
     }
-    // 2) anything here that the file does not have yet is saved to the file
+    // 1b) lists (gift cards, regulars): a list here that can't be read is replaced by the file's copy.
+    //     Gift cards are never deleted, so any card the file has that is missing here is put back too.
+    for (const k of keys) {
+      if (!LIST_KEYS.includes(k)) continue;
+      const here = readList(localStorage.getItem(k));
+      const there = readList(values[k]);
+      if (!here && there) { origSet.call(localStorage, k, values[k]); continue; }
+      if (here && there && GIFT_KEYS.includes(k)) {
+        const ids = new Set(here.map((c) => c && c.id));
+        const missing = there.filter((c) => c && !ids.has(c.id));
+        if (missing.length) origSet.call(localStorage, k, JSON.stringify([...here, ...missing]));
+      }
+    }
+    // 2) anything here that the file does not have yet is saved to the file (never a list that can't be read)
     const set = {};
     for (const k of keys) {
       const v = localStorage.getItem(k);
-      if (v !== null && values[k] !== v) set[k] = v;
+      if (v === null || values[k] === v) continue;
+      if (LIST_KEYS.includes(k) && !readList(v)) continue;
+      set[k] = v;
     }
     if (Object.keys(set).length) send({ set });
 

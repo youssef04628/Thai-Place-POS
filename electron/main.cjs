@@ -18,6 +18,8 @@ const SETTINGS_KEYS = [
   'thaiplace_custom_menu', 'thaiplace_protein_prices', 'thaiplace_extra_prices',
   'thaiplace_protein_removed', 'thaiplace_extra_removed', 'thaiplace_manager_pin',
   'thaiplace_misc_kb', 'thaiplace_print_copies',
+  'thaiplace_gift_cards', 'thaiplace_gift_cards_safe', // customers' gift card balances
+  'thaiplace_regulars',                                // regular customers' saved orders
 ];
 
 // Developer tools (F12 / Ctrl+Shift+I). Keep this false for the finished app.
@@ -453,7 +455,14 @@ if (!app.requestSingleInstanceLock()) app.quit();
 app.whenReady().then(async () => {
   loadPrintSettings(); // creates Documents\ThaiPlacePrintSettings.json the first time
   await startServer();
-  if (!ALLOW_DEVTOOLS) Menu.setApplicationMenu(null);
+  if (!ALLOW_DEVTOOLS) {
+    if (process.platform === 'darwin') {
+      // Mac: keep a minimal menu bar. Without it, Cmd+C / Cmd+V / Cmd+Q stop working on a Mac.
+      Menu.setApplicationMenu(Menu.buildFromTemplate([{ role: 'appMenu' }, { role: 'editMenu' }]));
+    } else {
+      Menu.setApplicationMenu(null); // Windows: no menu bar
+    }
+  }
   const win = new BrowserWindow({
     width: 1280,
     height: 800,

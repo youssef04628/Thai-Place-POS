@@ -132,7 +132,7 @@ export async function applyPayment(order, { method, giftCard, giftAmount, discou
     data.discount_reason = discount.reason || "";
     data.discount_approved_by = discount.approvedBy || approvedBy || "";
   }
-  if (c.tax !== c.baseTax) {
+  if (c.tax !== c.baseTax || c.total !== c.baseTotal) { // (a tiny discount can leave the tax the same but still lowers the total)
     data.original_tax = c.baseTax;
     data.original_total = c.baseTotal;
     data.tax = c.tax;
@@ -212,7 +212,7 @@ export async function applyGiftCardAfterPaid(order, { giftCard, giftAmount, by =
     payment_method: c.due > 0.004 ? (fresh.payment_method === "gift_card" ? "card" : fresh.payment_method || "card") : "gift_card",
   };
   data.non_cash_fee = data.payment_method === "cash" || data.payment_method === "gift_card" ? 0 : nonCashFeeFor({ total: c.total, gift_card_amount: c.gift, gratuity_amount: fresh.gratuity_amount || 0 });
-  if (c.tax !== c.baseTax) {
+  if (c.tax !== c.baseTax || c.total !== c.baseTotal) { // (a tiny discount can leave the tax the same but still lowers the total)
     data.original_tax = c.baseTax;
     data.original_total = c.baseTotal;
     data.tax = c.tax;

@@ -17,6 +17,7 @@ import { computeCheck } from "@/lib/payment";
 import CategoryBar, { SideCategoryBar } from "@/components/pos/CategoryBar";
 import MenuGrid from "@/components/pos/MenuGrid";
 import ChangeTableModal from "@/components/pos/ChangeTableModal";
+import RegularsModal from "@/components/pos/RegularsModal";
 import MiscModal from "@/components/pos/MiscModal";
 import business, { hasFeature } from "@/config/business";
 import GuestCountModal from "@/components/pos/GuestCountModal";
@@ -29,7 +30,7 @@ import NumericKeypadModal from "@/components/pos/NumericKeypadModal";
 import CloseGiftCardModal from "@/components/pos/CloseGiftCardModal";
 import { loadGiftCards, createGiftCard, updateGiftCardBalance, closeGiftCard } from "@/components/pos/GiftCardManager";
 import { addGiftCard, cardLabel } from "@/lib/giftCards";
-import { History, LayoutDashboard, LogOut, DollarSign, CreditCard, X, Search, Plus, Check, Users, Printer } from "lucide-react";
+import { History, LayoutDashboard, Star, LogOut, DollarSign, CreditCard, X, Search, Plus, Check, Users, Printer } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
@@ -237,6 +238,7 @@ export default function POSTerminal() {
   const [activeCategory, setActiveCategory] = useState("appetizers");
   const [customizingItem, setCustomizingItem] = useState(null);
   const [showMisc, setShowMisc] = useState(false);
+  const [showRegulars, setShowRegulars] = useState(false);
   const [showGiftCards, setShowGiftCards] = useState(false);
   const [lastOrder, setLastOrder] = useState(null);
   const receiptRef = useRef(null);
@@ -617,15 +619,24 @@ export default function POSTerminal() {
           <div className="shrink-0 border-t border-slate-300 bg-slate-100 px-3 py-2 flex items-center gap-2">
             {orderType === "dine_in" && tableNumber && (
               <>
-                <Button variant="outline" className="h-12 px-5 text-base font-semibold bg-white" onClick={() => setShowTables(true)}>
+                <Button variant="outline" className="h-12 px-3 text-base font-semibold bg-white" onClick={() => setShowTables(true)}>
                   Table: {tableNumber}
                 </Button>
-                <Button variant="outline" className="h-12 px-5 text-base font-semibold bg-white" onClick={() => setShowGuests(true)}>
+                <Button variant="outline" className="h-12 px-3 text-base font-semibold bg-white" onClick={() => setShowGuests(true)}>
                   Guests: {guests || "—"}
                 </Button>
               </>
             )}
             <div className="flex-1" />
+            {/* Regulars: usual orders of regular customers, by day */}
+            <Button
+              variant="outline"
+              onClick={() => setShowRegulars(true)}
+              className="relative z-10 h-14 px-4 text-lg font-bold gap-1.5 bg-white touch-manipulation select-none after:content-[''] after:absolute after:-inset-x-1 after:-top-2 after:-bottom-3"
+            >
+              <Star className="w-5 h-5 text-accent pointer-events-none" />
+              <span className="pointer-events-none">Regulars</span>
+            </Button>
             {/* Set up exactly like Done (which works everywhere on the button): same size, same tap margin, fires on touch */}
             <Button
               variant="outline"
@@ -639,7 +650,7 @@ export default function POSTerminal() {
                 setShowMisc(true);
               }}
               onClick={() => { if (Date.now() - miscTapRef.current < 800) return; miscTapRef.current = Date.now(); setShowMisc(true); }}
-              className="relative z-10 h-14 px-8 text-xl font-bold gap-1.5 bg-white touch-manipulation select-none after:content-[''] after:absolute after:-inset-x-2 after:-top-2 after:-bottom-3"
+              className="relative z-10 h-14 px-4 text-lg font-bold gap-1.5 bg-white touch-manipulation select-none after:content-[''] after:absolute after:-inset-x-1 after:-top-2 after:-bottom-3"
             >
               <DollarSign className="w-5 h-5 text-accent pointer-events-none" />
               <span className="pointer-events-none">Misc</span>
@@ -656,7 +667,7 @@ export default function POSTerminal() {
                 clearCart();
                 navigate(orderType === "dine_in" ? "/tables" : "/");
               }}
-              className="relative z-10 h-14 px-8 text-xl font-bold bg-red-600 hover:bg-red-700 active:bg-red-800 text-white touch-manipulation select-none after:content-[''] after:absolute after:-inset-x-2 after:-top-2 after:-bottom-3"
+              className="relative z-10 h-14 px-5 text-lg font-bold bg-red-600 hover:bg-red-700 active:bg-red-800 text-white touch-manipulation select-none after:content-[''] after:absolute after:-inset-x-2 after:-top-2 after:-bottom-3"
             >
               Cancel
             </Button>
@@ -675,7 +686,7 @@ export default function POSTerminal() {
                   submitOrder("done");
                 }}
                 onClick={() => { if (Date.now() - doneTapRef.current < 800) return; doneTapRef.current = Date.now(); submitOrder("done"); }}
-                className="relative z-10 h-14 px-14 text-xl font-bold bg-green-600 hover:bg-green-700 active:bg-green-800 text-white disabled:opacity-40 touch-manipulation select-none after:content-[''] after:absolute after:-inset-x-2 after:-top-2 after:-bottom-3"
+                className="relative z-10 h-14 px-9 text-xl font-bold bg-green-600 hover:bg-green-700 active:bg-green-800 text-white disabled:opacity-40 touch-manipulation select-none after:content-[''] after:absolute after:-inset-x-2 after:-top-2 after:-bottom-3"
               >
                 Done
               </Button>
@@ -784,6 +795,7 @@ export default function POSTerminal() {
         <GuestCountModal table={tableNumber} initial={guests} onConfirm={changeGuests} onClose={() => setShowGuests(false)} />
       )}
       {showMisc && <MiscModal onClose={() => setShowMisc(false)} />}
+      {showRegulars && <RegularsModal onClose={() => setShowRegulars(false)} />}
       {showTables && <ChangeTableModal current={tableNumber} occupied={occupiedTables} onPick={pickTable} onClose={() => setShowTables(false)} />}
       {showGiftCards && <GiftCardPanel onClose={() => setShowGiftCards(false)} />}
 
